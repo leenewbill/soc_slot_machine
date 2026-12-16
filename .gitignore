@@ -1,0 +1,20 @@
+# Vivado generated project data
+*.cache/
+*.hw/
+*.ip_user_files/
+*.sim/
+*.runs/
+*.gen/
+.Xil/
+
+# Vivado generated reports and logs
+*.jou
+*.log
+*.str
+*.wdb
+*.vcd
+
+# Operating system
+.DS_Store
+Thumbs.db
+vivado/dfx_runtime.txt
