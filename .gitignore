@@ -20,3 +20,6 @@ Thumbs.db
 
 # Vivado runtime file
 vivado/dfx_runtime.txt
+
+# Verilator build output
+obj_dir/
