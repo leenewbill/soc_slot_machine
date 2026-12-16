@@ -17,4 +17,6 @@
 # Operating system
 .DS_Store
 Thumbs.db
+
+# Vivado runtime file
 vivado/dfx_runtime.txt
