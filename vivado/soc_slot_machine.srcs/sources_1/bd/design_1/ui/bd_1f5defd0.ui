@@ -1,22 +1,37 @@
 {
    "ActiveEmotionalView":"Default View",
-   "Default View_ScaleFactor":"1.0",
-   "Default View_TopLeft":"-124,-899",
+   "Default View_ScaleFactor":"0.916592",
+   "Default View_TopLeft":"115,-966",
    "ExpandedHierarchyInLayout":"",
    "guistr":"# # String gsaved with Nlview 7.8.0 2024-04-26 e1825d835c VDI=44 GEI=38 GUI=JA:21.0
 #  -string -flagsOSRD
-preplace port DDR -pg 1 -lvl 4 -x 750 -y -340 -defaultsOSRD
-preplace port FIXED_IO -pg 1 -lvl 4 -x 750 -y -320 -defaultsOSRD
-preplace inst processing_system7_0 -pg 1 -lvl 3 -x 560 -y -270 -defaultsOSRD
-preplace inst clk_wiz_0 -pg 1 -lvl 2 -x 320 -y -580 -defaultsOSRD
+preplace port DDR -pg 1 -lvl 4 -x 910 -y -340 -defaultsOSRD
+preplace port FIXED_IO -pg 1 -lvl 4 -x 910 -y -320 -defaultsOSRD
+preplace port port-id_vga_hs -pg 1 -lvl 4 -x 910 -y -530 -defaultsOSRD
+preplace port port-id_vga_vs -pg 1 -lvl 4 -x 910 -y -550 -defaultsOSRD
+preplace portBus vga_r -pg 1 -lvl 4 -x 910 -y -510 -defaultsOSRD
+preplace portBus vga_g -pg 1 -lvl 4 -x 910 -y -490 -defaultsOSRD
+preplace portBus vga_b -pg 1 -lvl 4 -x 910 -y -470 -defaultsOSRD
+preplace inst processing_system7_0 -pg 1 -lvl 3 -x 700 -y -270 -defaultsOSRD
+preplace inst clk_wiz_0 -pg 1 -lvl 2 -x 390 -y -580 -defaultsOSRD
 preplace inst util_vector_logic_0 -pg 1 -lvl 1 -x 70 -y -750 -defaultsOSRD
-preplace netloc processing_system7_0_FCLK_CLK0 1 1 3 230 -650 NJ -650 710
-preplace netloc processing_system7_0_FCLK_RESET0_N 1 0 4 -80 -810 NJ -810 NJ -810 720
-preplace netloc util_vector_logic_0_Res 1 1 1 220 -750n
-preplace netloc processing_system7_0_DDR 1 3 1 730J -340n
-preplace netloc processing_system7_0_FIXED_IO 1 3 1 730J -320n
-levelinfo -pg 1 -100 70 320 560 750
-pagesize -pg 1 -db -bbox -sgen -100 -820 870 200
+preplace inst vga_timing_wrapper_0 -pg 1 -lvl 1 -x 70 -y -510 -defaultsOSRD
+preplace inst proc_sys_reset_0 -pg 1 -lvl 1 -x 70 -y -320 -defaultsOSRD
+preplace netloc processing_system7_0_FCLK_CLK0 1 1 3 300 -410 NJ -410 850
+preplace netloc processing_system7_0_FCLK_RESET0_N 1 0 4 -100 -810 NJ -810 NJ -810 860
+preplace netloc util_vector_logic_0_Res 1 0 2 -110 -620 270
+preplace netloc clk_wiz_0_clk_out1 1 0 3 -130 -660 NJ -660 480
+preplace netloc clk_wiz_0_locked 1 0 3 -120 -650 NJ -650 490
+preplace netloc proc_sys_reset_0_peripheral_reset 1 0 2 -100 -610 240
+preplace netloc vga_timing_wrapper_0_hsync 1 1 3 260J -490 490J -530 NJ
+preplace netloc vga_timing_wrapper_0_vsync 1 1 3 250J -500 480J -550 NJ
+preplace netloc vga_timing_wrapper_0_vga_r 1 1 3 NJ -510 NJ -510 NJ
+preplace netloc vga_timing_wrapper_0_vga_g 1 1 3 250J -480 NJ -480 870J
+preplace netloc vga_timing_wrapper_0_vga_b 1 1 3 NJ -470 NJ -470 NJ
+preplace netloc processing_system7_0_DDR 1 3 1 870J -340n
+preplace netloc processing_system7_0_FIXED_IO 1 3 1 870J -320n
+levelinfo -pg 1 -150 70 390 700 910
+pagesize -pg 1 -db -bbox -sgen -150 -870 1050 200
 "
 }
 {

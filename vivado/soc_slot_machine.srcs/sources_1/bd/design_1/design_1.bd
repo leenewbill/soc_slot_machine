@@ -1,7 +1,7 @@
 {
   "design": {
     "design_info": {
-      "boundary_crc": "0xA329B3BE224A05C8",
+      "boundary_crc": "0x9EBD9A2284E2FC3B",
       "device": "xc7z007sclg225-1",
       "gen_directory": "../../../../soc_slot_machine.gen/sources_1/bd/design_1",
       "name": "design_1",
@@ -13,7 +13,9 @@
     "design_tree": {
       "processing_system7_0": "",
       "clk_wiz_0": "",
-      "util_vector_logic_0": ""
+      "util_vector_logic_0": "",
+      "vga_timing_wrapper_0": "",
+      "proc_sys_reset_0": ""
     },
     "interface_ports": {
       "DDR": {
@@ -195,6 +197,29 @@
             "direction": "IO"
           }
         }
+      }
+    },
+    "ports": {
+      "vga_hs": {
+        "direction": "O"
+      },
+      "vga_vs": {
+        "direction": "O"
+      },
+      "vga_r": {
+        "direction": "O",
+        "left": "3",
+        "right": "0"
+      },
+      "vga_g": {
+        "direction": "O",
+        "left": "3",
+        "right": "0"
+      },
+      "vga_b": {
+        "direction": "O",
+        "left": "3",
+        "right": "0"
       }
     },
     "components": {
@@ -1356,6 +1381,82 @@
             "value": "1"
           }
         }
+      },
+      "vga_timing_wrapper_0": {
+        "vlnv": "xilinx.com:module_ref:vga_timing_wrapper:1.0",
+        "ip_revision": "1",
+        "xci_name": "design_1_vga_timing_wrapper_0_0",
+        "xci_path": "ip\\design_1_vga_timing_wrapper_0_0\\design_1_vga_timing_wrapper_0_0.xci",
+        "inst_hier_path": "vga_timing_wrapper_0",
+        "has_run_ip_tcl": "true",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "vga_timing_wrapper",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "pixel_clk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "ASSOCIATED_RESET": {
+                "value": "reset",
+                "value_src": "constant"
+              },
+              "FREQ_HZ": {
+                "value": "25200000",
+                "value_src": "ip_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "ip_prop"
+              },
+              "CLK_DOMAIN": {
+                "value": "/clk_wiz_0_clk_out1",
+                "value_src": "ip_prop"
+              }
+            }
+          },
+          "reset": {
+            "type": "rst",
+            "direction": "I",
+            "parameters": {
+              "POLARITY": {
+                "value": "ACTIVE_HIGH",
+                "value_src": "const_prop"
+              }
+            }
+          },
+          "hsync": {
+            "direction": "O"
+          },
+          "vsync": {
+            "direction": "O"
+          },
+          "vga_r": {
+            "direction": "O",
+            "left": "3",
+            "right": "0"
+          },
+          "vga_g": {
+            "direction": "O",
+            "left": "3",
+            "right": "0"
+          },
+          "vga_b": {
+            "direction": "O",
+            "left": "3",
+            "right": "0"
+          }
+        }
+      },
+      "proc_sys_reset_0": {
+        "vlnv": "xilinx.com:ip:proc_sys_reset:5.0",
+        "ip_revision": "17",
+        "xci_name": "design_1_proc_sys_reset_0_0",
+        "xci_path": "ip\\design_1_proc_sys_reset_0_0\\design_1_proc_sys_reset_0_0.xci",
+        "inst_hier_path": "proc_sys_reset_0",
+        "has_run_ip_tcl": "true"
       }
     },
     "interface_nets": {
@@ -1373,6 +1474,25 @@
       }
     },
     "nets": {
+      "clk_wiz_0_clk_out1": {
+        "ports": [
+          "clk_wiz_0/clk_out1",
+          "proc_sys_reset_0/slowest_sync_clk",
+          "vga_timing_wrapper_0/pixel_clk"
+        ]
+      },
+      "clk_wiz_0_locked": {
+        "ports": [
+          "clk_wiz_0/locked",
+          "proc_sys_reset_0/dcm_locked"
+        ]
+      },
+      "proc_sys_reset_0_peripheral_reset": {
+        "ports": [
+          "proc_sys_reset_0/peripheral_reset",
+          "vga_timing_wrapper_0/reset"
+        ]
+      },
       "processing_system7_0_FCLK_CLK0": {
         "ports": [
           "processing_system7_0/FCLK_CLK0",
@@ -1388,7 +1508,38 @@
       "util_vector_logic_0_Res": {
         "ports": [
           "util_vector_logic_0/Res",
-          "clk_wiz_0/reset"
+          "clk_wiz_0/reset",
+          "proc_sys_reset_0/ext_reset_in"
+        ]
+      },
+      "vga_timing_wrapper_0_hsync": {
+        "ports": [
+          "vga_timing_wrapper_0/hsync",
+          "vga_hs"
+        ]
+      },
+      "vga_timing_wrapper_0_vga_b": {
+        "ports": [
+          "vga_timing_wrapper_0/vga_b",
+          "vga_b"
+        ]
+      },
+      "vga_timing_wrapper_0_vga_g": {
+        "ports": [
+          "vga_timing_wrapper_0/vga_g",
+          "vga_g"
+        ]
+      },
+      "vga_timing_wrapper_0_vga_r": {
+        "ports": [
+          "vga_timing_wrapper_0/vga_r",
+          "vga_r"
+        ]
+      },
+      "vga_timing_wrapper_0_vsync": {
+        "ports": [
+          "vga_timing_wrapper_0/vsync",
+          "vga_vs"
         ]
       }
     }
